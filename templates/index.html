@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geometric Progression Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a href="#home" class="brand" data-route="home" aria-label="Geometric Progression Calculator Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="15" width="3.5" height="6" rx="1" fill="#94A3B8" />
+              <rect x="7.5" y="11" width="3.5" height="10" rx="1" fill="#64748B" />
+              <rect x="13" y="6.5" width="3.5" height="14.5" rx="1" fill="#334155" />
+              <rect x="18.5" y="2.5" width="3.5" height="18.5" rx="1" fill="#0F172A" />
+            </svg>
+          </span>
+          <span class="brand-text">GP Calculator</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <button type="button" class="nav-link is-active" data-route="home">Home</button>
+          <button type="button" class="nav-link" data-route="calculator">Calculator</button>
+          <button type="button" class="nav-link" data-route="steps">Steps</button>
+          <button type="button" class="nav-link" data-route="formula">Formula</button>
+          <button type="button" class="nav-link" data-route="history">History</button>
+        </nav>
+
+        <div class="header-actions">
+          <div id="server-status" class="status-pill status-checking" role="status" aria-live="polite" title="Backend API connectivity">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-label">Checking Server</span>
+          </div>
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation" hidden>
+        <div class="container mobile-nav-inner">
+          <button type="button" class="mobile-nav-link is-active" data-route="home">Home</button>
+          <button type="button" class="mobile-nav-link" data-route="calculator">Calculator</button>
+          <button type="button" class="mobile-nav-link" data-route="steps">Steps</button>
+          <button type="button" class="mobile-nav-link" data-route="formula">Formula</button>
+          <button type="button" class="mobile-nav-link" data-route="history">History</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main View Outlet -->
+    <main class="site-main" id="main-content">
+      <!-- ==================== HOME VIEW ==================== -->
+      <section id="view-home" class="page-view is-active" aria-labelledby="home-heading">
+        <div class="hero-band">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <div class="hero-eyebrow">Precision Sequence Computation</div>
+              <h1 id="home-heading" class="hero-title">Geometric Progression Calculator</h1>
+              <p class="hero-subtitle">
+                Calculate any term of a geometric progression with precision. Enter your values and receive an instant mathematical breakdown.
+              </p>
+
+              <div class="hero-formula-box" aria-label="Geometric progression general formula">
+                <span class="hero-formula-label">Nth Term Formula</span>
+                <div class="hero-formula-math math-expr">
+                  a<sub>n</sub> = a &times; r<sup>(n &minus; 1)</sup>
+                </div>
+              </div>
+
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn-hero-primary" data-route="calculator">
+                  <span>Launch Calculator</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Slate Mathematical Visualization -->
+            <div class="hero-visual" aria-label="Geometric progression exponential visualization">
+              <div class="hero-graph-card">
+                <div class="hero-graph-header">
+                  <span class="hero-graph-title">Sequence Trajectory</span>
+                  <span class="hero-graph-meta math-mono">a = 2, r = 2</span>
+                </div>
+                <div class="hero-svg-wrap">
+                  <svg viewBox="0 0 420 250" class="hero-svg" role="img" aria-label="Plot showing geometric progression terms a1=2, a2=4, a3=8, a4=16, a5=32">
+                    <!-- Coordinate Grid -->
+                    <g stroke="#334155" stroke-width="0.75" stroke-dasharray="3 4" opacity="0.65">
+                      <line x1="48" y1="30" x2="392" y2="30" />
+                      <line x1="48" y1="74" x2="392" y2="74" />
+                      <line x1="48" y1="118" x2="392" y2="118" />
+                      <line x1="48" y1="162" x2="392" y2="162" />
+                      <line x1="48" y1="206" x2="392" y2="206" />
+                    </g>
+                    <!-- Axes -->
+                    <line x1="48" y1="206" x2="394" y2="206" stroke="#64748B" stroke-width="1.25" />
+                    <line x1="48" y1="24" x2="48" y2="206" stroke="#64748B" stroke-width="1.25" />
+
+                    <!-- Y Axis Labels -->
+                    <g fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end">
+                      <text x="40" y="34">32</text>
+                      <text x="40" y="122">16</text>
+                      <text x="40" y="166">8</text>
+                      <text x="40" y="210">0</text>
+                    </g>
+
+                    <!-- Area Under Curve (Subtle Slate) -->
+                    <path
+                      d="M 76 195 C 122 190, 150 185, 198 162 C 242 140, 264 128, 304 118 C 338 80, 355 52, 376 30 L 376 206 L 76 206 Z"
+                      fill="url(#slateAreaGrad)"
+                    />
+                    <defs>
+                      <linearGradient id="slateAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.22" />
+                        <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.0" />
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Vertical Drop Lines -->
+                    <g stroke="#475569" stroke-width="1" stroke-dasharray="2 3">
+                      <line x1="76" y1="195" x2="76" y2="206" />
+                      <line x1="151" y1="184" x2="151" y2="206" />
+                      <line x1="226" y1="162" x2="226" y2="206" />
+                      <line x1="301" y1="118" x2="301" y2="206" />
+                      <line x1="376" y1="30" x2="376" y2="206" />
+                    </g>
+
+                    <!-- Progression Polyline -->
+                    <polyline
+                      points="76,195 151,184 226,162 301,118 376,30"
+                      fill="none"
+                      stroke="#CBD5E1"
+                      stroke-width="2.25"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+
+                    <!-- Term Markers -->
+                    <g>
+                      <circle cx="76" cy="195" r="4" fill="#0F172A" stroke="#94A3B8" stroke-width="2" />
+                      <circle cx="151" cy="184" r="4" fill="#0F172A" stroke="#94A3B8" stroke-width="2" />
+                      <circle cx="226" cy="162" r="4.5" fill="#0F172A" stroke="#CBD5E1" stroke-width="2" />
+                      <circle cx="301" cy="118" r="5.5" fill="#F8FAFC" stroke="#475569" stroke-width="2.5" />
+                      <circle cx="376" cy="30" r="4.5" fill="#0F172A" stroke="#CBD5E1" stroke-width="2" />
+                    </g>
+
+                    <!-- Point Value Annotations -->
+                    <g fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">
+                      <text x="76" y="185">2</text>
+                      <text x="151" y="173">4</text>
+                      <text x="226" y="150">8</text>
+                      <text x="301" y="104" fill="#F8FAFC" font-weight="600">a₄ = 16</text>
+                      <text x="376" y="20">32</text>
+                    </g>
+
+                    <!-- X Axis Term Labels -->
+                    <g fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">
+                      <text x="76" y="226">n=1</text>
+                      <text x="151" y="226">n=2</text>
+                      <text x="226" y="226">n=3</text>
+                      <text x="301" y="226" fill="#F8FAFC">n=4</text>
+                      <text x="376" y="226">n=5</text>
+                    </g>
+                  </svg>
+                </div>
+                <div class="hero-graph-footer">
+                  <span>Constant multiplicative factor <strong class="math-mono">&times;r</strong> between consecutive terms</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal Capability Strip -->
+        <div class="container home-strip-section">
+          <div class="capability-grid">
+            <article class="capability-item">
+              <div class="capability-index math-mono">01</div>
+              <h2 class="capability-title">Exact Server Computation</h2>
+              <p class="capability-desc">
+                High-precision decimal arithmetic handles positive, negative, zero, decimal, and fractional inputs up to term position 1,000.
+              </p>
+            </article>
+            <article class="capability-item">
+              <div class="capability-index math-mono">02</div>
+              <h2 class="capability-title">Five-Step Derivation</h2>
+              <p class="capability-desc">
+                Every computation automatically generates a structured algebraic derivation from the general formula to the final evaluated term.
+              </p>
+            </article>
+            <article class="capability-item">
+              <div class="capability-index math-mono">03</div>
+              <h2 class="capability-title">Persistent History Ledger</h2>
+              <p class="capability-desc">
+                Calculations are stored in SQLite for instant retrieval, search, filtering, and complete step-by-step re-inspection.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CALCULATOR VIEW ==================== -->
+      <section id="view-calculator" class="page-view" aria-labelledby="calc-heading" hidden>
+        <div class="container page-container">
+          <div class="page-header-row">
+            <div>
+              <h1 id="calc-heading" class="page-title">Calculator</h1>
+              <p class="page-subtitle">Compute the nth term of any geometric progression using <span class="math-mono">a<sub>n</sub> = a &times; r<sup>(n&minus;1)</sup></span>.</p>
+            </div>
+            <button type="button" class="btn btn-ghost" data-route="history">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15 14" />
+              </svg>
+              <span>Calculation History</span>
+            </button>
+          </div>
+
+          <!-- Two-Column Workspace: Parameters (Left) & Result (Right) -->
+          <div class="calc-workspace-grid">
+            <!-- Parameters Card -->
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Parameters</h2>
+                <span class="panel-badge math-mono">a, r &isin; &#8477; &middot; n &isin; &#8469;</span>
+              </div>
+
+              <form id="gp-form" class="calc-form" novalidate>
+                <div class="form-field">
+                  <label for="input-a" class="form-label">
+                    <span>First Term <span class="math-var">(a)</span></span>
+                    <span class="field-hint">Positive, negative, zero, or fraction</span>
+                  </label>
+                  <input
+                    id="input-a"
+                    name="a"
+                    type="text"
+                    inputmode="decimal"
+                    class="form-input math-mono"
+                    placeholder="e.g., 2, -3.5, or 1/2"
+                    autocomplete="off"
+                    required
+                  />
+                  <p class="field-error" id="error-a" role="alert" hidden></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="input-r" class="form-label">
+                    <span>Common Ratio <span class="math-var">(r)</span></span>
+                    <span class="field-hint">Multiplier between consecutive terms</span>
+                  </label>
+                  <input
+                    id="input-r"
+                    name="r"
+                    type="text"
+                    inputmode="decimal"
+                    class="form-input math-mono"
+                    placeholder="e.g., 2, 0.5, or -1"
+                    autocomplete="off"
+                    required
+                  />
+                  <p class="field-error" id="error-r" role="alert" hidden></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="input-n" class="form-label">
+                    <span>Nth Position <span class="math-var">(n)</span></span>
+                    <span class="field-hint">Integer from 1 to 1000</span>
+                  </label>
+                  <input
+                    id="input-n"
+                    name="n"
+                    type="number"
+                    min="1"
+                    max="1000"
+                    step="1"
+                    class="form-input math-mono"
+                    placeholder="e.g., 4"
+                    autocomplete="off"
+                    required
+                  />
+                  <p class="field-error" id="error-n" role="alert" hidden></p>
+                </div>
+
+                <div id="form-alert" class="alert-box alert-error" role="alert" hidden></div>
+
+                <div class="form-actions">
+                  <button type="submit" id="btn-calculate" class="btn btn-primary">
+                    <span class="btn-label">Calculate</span>
+                  </button>
+                  <button type="button" id="btn-reset" class="btn btn-secondary">Reset</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Result Card -->
+            <div class="panel result-panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Result</h2>
+                <span id="result-status-badge" class="panel-badge">Ready</span>
+              </div>
+
+              <!-- Compact Pre-Calculation Placeholder -->
+              <div id="result-placeholder" class="result-placeholder">
+                <div class="placeholder-formula math-expr">
+                  a<sub>n</sub> = a &times; r<sup>(n &minus; 1)</sup>
+                </div>
+                <p class="placeholder-text">
+                  Enter the first term, common ratio, and target position to evaluate the term and generate its complete derivation.
+                </p>
+              </div>
+
+              <!-- Populated Result Content -->
+              <div id="result-content" class="result-content" hidden>
+                <div class="result-hero-block">
+                  <div class="result-hero-meta">
+                    <span id="result-term-label" class="result-term-label math-mono">Final Nth Term (a<sub>n</sub>)</span>
+                    <span id="result-behavior-tag" class="behavior-tag">Exponential Growth</span>
+                  </div>
+                  <div id="result-final-value" class="result-final-value math-mono">—</div>
+                </div>
+
+                <dl class="result-breakdown-list">
+                  <div class="breakdown-row">
+                    <dt>Input Parameters</dt>
+                    <dd id="result-inputs" class="math-mono">—</dd>
+                  </div>
+                  <div class="breakdown-row">
+                    <dt>Formula Used</dt>
+                    <dd id="result-formula" class="math-mono">a<sub>n</sub> = a &times; r<sup>(n &minus; 1)</sup></dd>
+                  </div>
+                  <div class="breakdown-row">
+                    <dt>Substitution</dt>
+                    <dd id="result-substitution" class="math-mono">—</dd>
+                  </div>
+                  <div class="breakdown-row">
+                    <dt>Exponent Evaluation</dt>
+                    <dd id="result-exponent" class="math-mono">—</dd>
+                  </div>
+                  <div class="breakdown-row">
+                    <dt>Power Computation</dt>
+                    <dd id="result-power" class="math-mono">—</dd>
+                  </div>
+                  <div class="breakdown-row">
+                    <dt>Final Equation</dt>
+                    <dd id="result-final-eq" class="math-mono breakdown-strong">—</dd>
+                  </div>
+                </dl>
+
+                <div class="result-footer-actions">
+                  <button type="button" id="btn-open-steps" class="btn btn-secondary btn-sm" data-route="steps">
+                    Open Full Steps View
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Automatic Step-by-Step Solution Panel (appears immediately below calculator) -->
+          <section id="calc-solution-section" class="solution-panel panel" aria-labelledby="solution-heading" hidden>
+            <div class="panel-header solution-header">
+              <div>
+                <h2 id="solution-heading" class="panel-title">Step-by-Step Mathematical Explanation</h2>
+                <p id="solution-subtitle" class="panel-subtitle">Automatically derived by the server for the current calculation.</p>
+              </div>
+              <span id="solution-record-badge" class="panel-badge math-mono">Saved</span>
+            </div>
+
+            <div class="solution-layout">
+              <ol id="calc-steps-list" class="steps-list"></ol>
+              <div class="solution-graph-column">
+                <div class="mini-graph-card">
+                  <div class="mini-graph-header">
+                    <span class="mini-graph-title">Progression Plot</span>
+                    <span id="calc-graph-caption" class="mini-graph-caption math-mono"></span>
+                  </div>
+                  <div id="calc-graph-container" class="svg-chart-host"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ==================== STEPS VIEW ==================== -->
+      <section id="view-steps" class="page-view" aria-labelledby="steps-heading" hidden>
+        <div class="container page-container">
+          <div class="page-header-row">
+            <div>
+              <h1 id="steps-heading" class="page-title">Step-by-Step Derivation</h1>
+              <p id="steps-view-context" class="page-subtitle">
+                Complete five-step algebraic breakdown and visual progression sequence.
+              </p>
+            </div>
+            <div class="page-header-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-route="calculator">New Calculation</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-route="history">Back to History</button>
+            </div>
+          </div>
+
+          <!-- Empty State when no calculation exists yet -->
+          <div id="steps-empty" class="panel empty-panel">
+            <h2 class="empty-title">No Calculation Selected</h2>
+            <p class="empty-text">
+              Run a calculation in the Calculator or inspect a saved record from History to view its complete five-step derivation.
+            </p>
+            <div class="empty-actions">
+              <button type="button" class="btn btn-primary" data-route="calculator">Go to Calculator</button>
+              <button type="button" class="btn btn-secondary" data-route="history">Browse History</button>
+            </div>
+          </div>
+
+          <!-- Populated Derivation Workspace -->
+          <div id="steps-content" hidden>
+            <div class="panel steps-summary-bar">
+              <div class="summary-chip">
+                <span class="summary-label">First Term (a)</span>
+                <span id="steps-val-a" class="summary-value math-mono">—</span>
+              </div>
+              <div class="summary-chip">
+                <span class="summary-label">Common Ratio (r)</span>
+                <span id="steps-val-r" class="summary-value math-mono">—</span>
+              </div>
+              <div class="summary-chip">
+                <span class="summary-label">Position (n)</span>
+                <span id="steps-val-n" class="summary-value math-mono">—</span>
+              </div>
+              <div class="summary-chip summary-chip-highlight">
+                <span class="summary-label">Final Term (a<sub>n</sub>)</span>
+                <span id="steps-val-result" class="summary-value math-mono">—</span>
+              </div>
+            </div>
+
+            <div class="steps-detail-grid">
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 class="panel-title">Five-Step Derivation</h2>
+                  <span id="steps-source-badge" class="panel-badge math-mono">Latest</span>
+                </div>
+                <ol id="steps-page-list" class="steps-list"></ol>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 class="panel-title">Progression Visualization</h2>
+                  <span id="steps-behavior-badge" class="panel-badge">—</span>
+                </div>
+                <div id="steps-graph-container" class="svg-chart-host svg-chart-tall"></div>
+                <p id="steps-behavior-desc" class="graph-footnote"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FORMULA VIEW ==================== -->
+      <section id="view-formula" class="page-view" aria-labelledby="formula-heading" hidden>
+        <div class="container page-container">
+          <div class="page-header-row">
+            <div>
+              <h1 id="formula-heading" class="page-title">Formula &amp; Mathematical Guide</h1>
+              <p class="page-subtitle">Foundations, derivation logic, worked example, and ratio behavior of geometric progressions.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-route="calculator">Open Calculator</button>
+          </div>
+
+          <!-- Definition & Formula Anatomy -->
+          <div class="panel formula-hero-panel">
+            <div class="formula-intro-grid">
+              <div>
+                <h2 class="section-heading">What is a Geometric Progression?</h2>
+                <p class="prose-text">
+                  A <strong>geometric progression (GP)</strong> is a sequence of numbers in which each term after the first is obtained by multiplying the preceding term by a fixed constant called the <strong>common ratio</strong> (<span class="math-mono">r</span>).
+                </p>
+                <div class="sequence-inline math-mono">
+                  a, &nbsp; a&middot;r, &nbsp; a&middot;r<sup>2</sup>, &nbsp; a&middot;r<sup>3</sup>, &nbsp; &hellip;, &nbsp; a&middot;r<sup>n&minus;1</sup>
+                </div>
+              </div>
+
+              <div class="formula-anatomy-box">
+                <div class="anatomy-equation math-expr">
+                  a<sub>n</sub> = a &times; r<sup>(n &minus; 1)</sup>
+                </div>
+                <div class="anatomy-legend">
+                  <div class="anatomy-item">
+                    <span class="anatomy-symbol math-mono">a<sub>n</sub></span>
+                    <div>
+                      <strong>Nth Term</strong>
+                      <span>Target term at position n</span>
+                    </div>
+                  </div>
+                  <div class="anatomy-item">
+                    <span class="anatomy-symbol math-mono">a</span>
+                    <div>
+                      <strong>First Term</strong>
+                      <span>Starting value of the sequence (a<sub>1</sub>)</span>
+                    </div>
+                  </div>
+                  <div class="anatomy-item">
+                    <span class="anatomy-symbol math-mono">r</span>
+                    <div>
+                      <strong>Common Ratio</strong>
+                      <span>Constant ratio a<sub>k+1</sub> / a<sub>k</sub></span>
+                    </div>
+                  </div>
+                  <div class="anatomy-item">
+                    <span class="anatomy-symbol math-mono">n</span>
+                    <div>
+                      <strong>Position</strong>
+                      <span>1-indexed term number (n &ge; 1)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Why n - 1 + Worked Example -->
+          <div class="formula-two-col">
+            <article class="panel">
+              <h2 class="section-heading">Why the Exponent is (n &minus; 1)</h2>
+              <p class="prose-text">
+                The first term <span class="math-mono">a<sub>1</sub></span> is already given and requires zero multiplications by <span class="math-mono">r</span>. Each subsequent step multiplies by one additional factor of <span class="math-mono">r</span>, so reaching position <span class="math-mono">n</span> takes exactly <span class="math-mono">n &minus; 1</span> multiplications.
+              </p>
+
+              <div class="exponent-chain" role="list" aria-label="Term-by-term exponent progression">
+                <div class="chain-row" role="listitem">
+                  <span class="chain-term math-mono">a<sub>1</sub></span>
+                  <span class="chain-expr math-mono">a &times; r<sup>0</sup></span>
+                  <span class="chain-note">0 steps from a<sub>1</sub></span>
+                </div>
+                <div class="chain-row" role="listitem">
+                  <span class="chain-term math-mono">a<sub>2</sub></span>
+                  <span class="chain-expr math-mono">a &times; r<sup>1</sup></span>
+                  <span class="chain-note">1 multiplication by r</span>
+                </div>
+                <div class="chain-row" role="listitem">
+                  <span class="chain-term math-mono">a<sub>3</sub></span>
+                  <span class="chain-expr math-mono">a &times; r<sup>2</sup></span>
+                  <span class="chain-note">2 multiplications by r</span>
+                </div>
+                <div class="chain-row chain-row-highlight" role="listitem">
+                  <span class="chain-term math-mono">a<sub>n</sub></span>
+                  <span class="chain-expr math-mono">a &times; r<sup>n&minus;1</sup></span>
+                  <span class="chain-note">(n &minus; 1) multiplications by r</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <h2 class="section-heading">Worked Example</h2>
+              <p class="prose-text">
+                Find the 4th term of the geometric progression with first term <span class="math-mono">a = 2</span> and common ratio <span class="math-mono">r = 2</span>.
+              </p>
+
+              <ol class="worked-steps">
+                <li>
+                  <span class="worked-label">General Formula</span>
+                  <span class="worked-math math-mono">a<sub>n</sub> = a &times; r<sup>(n&minus;1)</sup></span>
+                </li>
+                <li>
+                  <span class="worked-label">Substitute Values</span>
+                  <span class="worked-math math-mono">a<sub>4</sub> = 2 &times; 2<sup>(4&minus;1)</sup></span>
+                </li>
+                <li>
+                  <span class="worked-label">Simplify Exponent</span>
+                  <span class="worked-math math-mono">a<sub>4</sub> = 2 &times; 2<sup>3</sup></span>
+                </li>
+                <li>
+                  <span class="worked-label">Calculate Power</span>
+                  <span class="worked-math math-mono">a<sub>4</sub> = 2 &times; 8</span>
+                </li>
+                <li class="worked-final">
+                  <span class="worked-label">Final Answer</span>
+                  <span class="worked-math math-mono">a<sub>4</sub> = 16</span>
+                </li>
+              </ol>
+
+              <div class="worked-sequence-strip math-mono">
+                Sequence: 2 &rarr; 4 &rarr; 8 &rarr; <strong>16</strong>
+              </div>
+            </article>
+          </div>
+
+          <!-- Special Cases -->
+          <section class="panel">
+            <h2 class="section-heading">Special Cases &amp; Ratio Behavior</h2>
+            <div class="special-cases-grid">
+              <div class="case-card">
+                <div class="case-condition math-mono">r &gt; 1</div>
+                <h3 class="case-title">Exponential Growth</h3>
+                <p class="case-desc">Terms grow rapidly in magnitude with each step.</p>
+                <div class="case-example math-mono">a = 2, r = 3 &rarr; 2, 6, 18, 54</div>
+              </div>
+              <div class="case-card">
+                <div class="case-condition math-mono">0 &lt; r &lt; 1</div>
+                <h3 class="case-title">Geometric Decay</h3>
+                <p class="case-desc">Terms decrease steadily and approach zero.</p>
+                <div class="case-example math-mono">a = 16, r = 0.5 &rarr; 16, 8, 4, 2</div>
+              </div>
+              <div class="case-card">
+                <div class="case-condition math-mono">r &lt; 0</div>
+                <h3 class="case-title">Alternating Sequence</h3>
+                <p class="case-desc">Consecutive terms alternate between positive and negative signs.</p>
+                <div class="case-example math-mono">a = 3, r = &minus;2 &rarr; 3, &minus;6, 12, &minus;24</div>
+              </div>
+              <div class="case-card">
+                <div class="case-condition math-mono">r = 1</div>
+                <h3 class="case-title">Constant Sequence</h3>
+                <p class="case-desc">Every term remains identical to the first term.</p>
+                <div class="case-example math-mono">a = 7, r = 1 &rarr; 7, 7, 7, 7</div>
+              </div>
+              <div class="case-card">
+                <div class="case-condition math-mono">r = 0 or a = 0</div>
+                <h3 class="case-title">Degenerate / Zero</h3>
+                <p class="case-desc">With r = 0, a<sub>1</sub> = a (via 0<sup>0</sup> = 1 convention) and all terms for n &ge; 2 equal 0.</p>
+                <div class="case-example math-mono">a = 5, r = 0 &rarr; 5, 0, 0, 0</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ==================== HISTORY VIEW ==================== -->
+      <section id="view-history" class="page-view" aria-labelledby="history-heading" hidden>
+        <div class="container page-container">
+          <div class="page-header-row">
+            <div>
+              <h1 id="history-heading" class="page-title">Calculation History</h1>
+              <p class="page-subtitle">Saved geometric progression calculations stored in SQLite for your session.</p>
+            </div>
+            <div class="page-header-actions">
+              <button type="button" id="btn-refresh-history" class="btn btn-secondary btn-sm">Refresh</button>
+              <button type="button" id="btn-clear-history" class="btn btn-danger-outline btn-sm">Clear History</button>
+            </div>
+          </div>
+
+          <div class="panel history-panel">
+            <!-- Toolbar -->
+            <div class="history-toolbar">
+              <div class="search-field">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  type="search"
+                  id="history-search"
+                  class="form-input search-input"
+                  placeholder="Search by ID, a, r, n, or nth term..."
+                  aria-label="Search calculation history"
+                />
+              </div>
+
+              <div class="toolbar-right">
+                <select id="history-filter" class="form-select" aria-label="Filter by progression behavior">
+                  <option value="all">All Progressions</option>
+                  <option value="growth">Growth (r &gt; 1)</option>
+                  <option value="decay">Decay (0 &lt; r &lt; 1)</option>
+                  <option value="alternating">Alternating (r &lt; 0)</option>
+                  <option value="constant">Constant (r = 1)</option>
+                  <option value="zero">Zero / Degenerate</option>
+                </select>
+                <span id="history-count" class="panel-badge math-mono">0 records</span>
+              </div>
+            </div>
+
+            <div id="history-error" class="alert-box alert-error" role="alert" hidden></div>
+
+            <!-- Table Wrapper -->
+            <div class="table-responsive">
+              <table class="history-table" aria-label="Saved calculation history">
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">First Term (a)</th>
+                    <th scope="col">Common Ratio (r)</th>
+                    <th scope="col">Position (n)</th>
+                    <th scope="col">Nth Term (a<sub>n</sub>)</th>
+                    <th scope="col">Date</th>
+                    <th scope="col" class="col-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody">
+                  <tr>
+                    <td colspan="7" class="table-empty-cell">Loading calculation history...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer (Strictly Navigation Links Only) -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-inner">
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <button type="button" class="footer-link" data-route="home">Home</button>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <button type="button" class="footer-link" data-route="calculator">Calculator</button>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <button type="button" class="footer-link" data-route="steps">Steps</button>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <button type="button" class="footer-link" data-route="formula">Formula</button>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <button type="button" class="footer-link" data-route="history">History</button>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Confirmation Modal for Clear History -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <h2 id="modal-title" class="modal-title">Clear Calculation History</h2>
+      <p class="modal-body">
+        Are you sure you want to permanently delete all saved calculations for this session? This action cannot be undone.
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="modal-confirm" class="btn btn-danger">Clear All Records</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
