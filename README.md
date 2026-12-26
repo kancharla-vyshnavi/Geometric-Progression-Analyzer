@@ -23,9 +23,9 @@ The application also provides automatic step-by-step mathematical explanations a
 
 The Nth term of a Geometric Progression is calculated using:
 
-\[
-a_n=a\times r^{(n-1)}
-\]
+$$
+a_n = a \times r^{(n-1)}
+$$
 
 Where:
 
