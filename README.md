@@ -44,17 +44,17 @@ Given:
 
 Calculation:
 
-\[
+$$
 a_4 = 2 \times 2^{(4-1)}
-\]
+$$
 
-\[
+$$
 a_4 = 2 \times 2^3
-\]
+$$
 
-\[
+$$
 \boxed{a_4 = 16}
-\]
+$$
 
 **Final Result: 16**
 
